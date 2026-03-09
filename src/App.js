@@ -1,25 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import ProductList from './components/products/ProductList';
+import UserFrom from './components/users/UserForm';
+import UserList from './components/users/UserList';
 
-function App() {
+export default function App() {
+  const [users,setUsers] = useState([])
+
+  const onAddUser = (user)=>{
+    setUsers([...users,user])
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <ProductList />
+      <UserFrom onAddUser={onAddUser}/>
+      <hr/>
+      <UserList users={users}/>
+
     </div>
   );
 }
-
-export default App;
